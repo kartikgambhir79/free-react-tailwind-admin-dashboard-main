@@ -5,7 +5,7 @@ import { BACKEND_URL } from '../utils/constant';
 const baseURL = import.meta.env.VITE_API_BASE || `${BACKEND_URL}/api`;
 
 
-const api = axios.create({ baseURL, timeout: 15000 });
+const api = axios.create({ baseURL });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');

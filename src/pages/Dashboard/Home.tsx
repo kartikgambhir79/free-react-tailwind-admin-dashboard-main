@@ -5,8 +5,21 @@ import MonthlyTarget from "../../components/ecommerce/MonthlyTarget";
 import RecentOrders from "../../components/ecommerce/RecentOrders";
 import DemographicCard from "../../components/ecommerce/DemographicCard";
 import PageMeta from "../../components/common/PageMeta";
+import { useEffect, useState } from "react";
+import api from "../../api/axios";
 
 export default function Home() {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await api.get('/analytics/overview');
+        setData(res.data);
+      } catch (e) { }
+    })();
+  }, []);
+
+
   return (
     <>
       <PageMeta
@@ -14,22 +27,14 @@ export default function Home() {
         description="This is React.js Ecommerce Dashboard page for TailAdmin - React.js Tailwind CSS Admin Dashboard Template"
       />
       <div className="grid grid-cols-12 gap-4 md:gap-6">
-        <div className="col-span-12 space-y-6 xl:col-span-7">
-          <EcommerceMetrics />
+        <div className="col-span-12 space-y-12 xl:col-span-12">
+          <EcommerceMetrics
+            {...data}
+          />
 
-          <MonthlySalesChart />
         </div>
-
-        <div className="col-span-12 xl:col-span-5">
-          <MonthlyTarget />
-        </div>
-
         <div className="col-span-12">
-          <StatisticsChart />
-        </div>
-
-        <div className="col-span-12 xl:col-span-5">
-          <DemographicCard />
+          <StatisticsChart chartData={data?.salesGraph} />
         </div>
 
         <div className="col-span-12 xl:col-span-7">
